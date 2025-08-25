@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chúc mừng sinh nhật mẹ 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to top right, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      padding-top: 40px;
+    }
+    h1 {
+      font-size: 3em;
+      color: white;
+      text-shadow: 2px 2px 5px #ff6b81;
+      animation: pulse 2s infinite;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.5em;
+      color: #fff;
+      max-width: 600px;
+      margin: 10px auto;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      height: 70px;
+      background: pink;
+      border-radius: 50% 50% 50% 50%;
+      animation: floatUp 10s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+    img {
+      width: 350px;
+      max-width: 90%;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chúc mừng sinh nhật mẹ yêu 🎂💐</h1>
+
+  <!-- Ảnh gia đình -->
+  <img src="me.jpg" alt="Ảnh gia đình">
+
+  <p>Mẹ ơi, con cảm ơn mẹ vì tất cả những hy sinh và tình yêu thương mẹ đã dành cho chúng con.  
+  Con chúc mẹ luôn khỏe mạnh, luôn hạnh phúc, và lúc nào cũng nở nụ cười rạng rỡ.  
+  Sinh nhật vui vẻ mẹ nhé! 💖</p>
+
+  <script>
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = `hsl(${Math.random() * 360}, 70%, 70%)`;
+      balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 10000);
+    }
+    setInterval(createBalloon, 500);
+  </script>
+</body>
+</html>
